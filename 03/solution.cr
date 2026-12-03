@@ -125,7 +125,9 @@ part1(input)
 #################
 
 # For part 2, we now have the possibility that the squares are "rotated"
-# One way to think about sqaures, including rotates ones, is they are the set of 4 points that can be traversed by starting at one corner (the position vector p0), translating that point by a vector v0, to get a new point (p1). Then, rotate the vector 90 degrees to get a new vector v1 and translate p1 by v1 to get p2, and so on.
+# One way to think about sqaures, including rotated ones, is they are the set of 4 points that can be traversed by starting at one corner (the position vector p0), translating that point by a vector v0, to get a new point (p1). Then, rotate the vector 90 degrees to get a new vector v1 and translate p1 by v1 to get p2, and so on.
+# 
+# WE CAN THUS FULLY DESCRIBE A SQUARE BY AN INITIAL CORNER AND A TRANSLATION VECTOR!
 #
 # If points p0 through p3 are all on the map and have a tree, we have a square
 #
@@ -185,7 +187,7 @@ part1(input)
 # p2 = < j + dj - di, i + di + dj >
 # p3 = < j - di, i + dj >
 # 
-# WE CAN THUS FULLY DESCRIBE A SQUARE BY AN INITIAL CORNER AND A TRANSLATION VECTOR!
+# To reiterate: WE CAN THUS FULLY DESCRIBE A SQUARE BY AN INITIAL CORNER AND A TRANSLATION VECTOR!
 # 
 # The initial values p0 are those positions on the grid that have a tree, this is a solved problem (loop through the rows, then the columns, then check for the string there equalling "#")
 #
@@ -195,23 +197,23 @@ part1(input)
 #
 # Notice that our positions of the four corners on a rotated square reduces to that of a grid aligned square with dj = side_length, di = 0
 #
-# In the grid-aligned case, the conditions that a translation vector is valid are as follows:
-# j + distance < rows - 1
-# i + distance < cols - 1
+# In the grid-aligned case, the conditions that a translation vector is valid (no index out of bounds) are as follows:
+# j + distance < rows
+# i + distance < cols
 #
 # For a rotated grid, we similarly need to ensure that the coordinates exist on a grid:
 #
 # conditions for p1
-# j + dj < rows - 1
-# i + di < cols - 1
+# j + dj < rows
+# i + di < cols
 #
 # conditions for p2
-# j + dj - di < rows - 1
-# i + di + dj < cols - 1
+# j + dj - di < rows
+# i + di + dj < cols
 #
 # conditions for p3
-# j - di > 0
-# i + dj < cols - 1
+# j - di >= 0
+# i + dj < cols
 #
 # The distances dj and di are from the sets:
 # dj elm of (j, rows) exclusive
@@ -275,6 +277,7 @@ class Forest
     return count
   end
 
+  # We can define a square with initial position (j,i) and translation vector (dj,di)
   def square_of_trees?(j, i, dj, di)
     # Tree at corner 0?
     return false unless @trees[j][i] == "#"
